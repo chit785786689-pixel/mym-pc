@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<title>mym-pc Hub | နည်းပညာ</title>
+<meta name="claude:search" content="A Burmese-language tech hub page for the mym-pc blog with a purple and cyan gradient look, bento-style feature tiles, and post cards that can be filtered by category such as Firmware, Tools and Windows. Resembles a modern developer or tech-news landing page.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#f6f4ff; --card:#ffffff; --line:#ddd6f5; --text:#1b1637; --muted:#625b85;
+    --a:#7c4dff; --b:#00b8d4; --a-dim:rgba(124,77,255,.10); --glow:rgba(124,77,255,.22);
+    box-sizing:border-box;
+    padding-top:env(safe-area-inset-top,0px);
+    padding-bottom:env(safe-area-inset-bottom,0px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg:#0b0a1a; --card:#14122b; --line:#2a2650; --text:#ece9ff; --muted:#a29ccb;
+      --a:#9b7bff; --b:#22d3ee; --a-dim:rgba(155,123,255,.14); --glow:rgba(155,123,255,.28);
+      color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg:#0b0a1a; --card:#14122b; --line:#2a2650; --text:#ece9ff; --muted:#a29ccb;
+    --a:#9b7bff; --b:#22d3ee; --a-dim:rgba(155,123,255,.14); --glow:rgba(155,123,255,.28);
+    color-scheme:dark;
+  }
+  html { scroll-behavior:smooth; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+    font:16px/1.8 "Noto Sans Myanmar", Poppins, system-ui, sans-serif; }
+  a { color:inherit; text-decoration:none; }
+  .wrap { max-width:1040px; margin:0 auto; padding:0 18px; }
+  .grad { background:linear-gradient(90deg,var(--a),var(--b)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+
+  header.top { text-align:center; padding:60px 0 30px;
+    background:radial-gradient(500px 260px at 20% 0, var(--glow), transparent 70%),
+               radial-gradient(500px 260px at 85% 10%, rgba(0,184,212,.18), transparent 70%); }
+  .pill { display:inline-block; padding:4px 16px; font-size:.8rem; border-radius:999px;
+    background:var(--a-dim); color:var(--a); border:1px solid var(--a); margin-bottom:14px; }
+  h1 { margin:0 0 10px; font:700 clamp(2.2rem,8vw,3.8rem)/1.15 Poppins, sans-serif; }
+  .sub { margin:0 auto 22px; max-width:520px; color:var(--muted); }
+  .cta { display:inline-block; margin:4px; padding:10px 22px; border-radius:12px; font-weight:600;
+    border:2px solid var(--a); color:var(--a); transition:.2s; }
+  .cta.fill { background:linear-gradient(90deg,var(--a),var(--b)); color:#fff; border-color:transparent; }
+  .cta:hover { box-shadow:0 0 20px var(--glow); transform:translateY(-2px); }
+
+  section { padding:34px 0; }
+  h2 { margin:0 0 18px; font-size:1.35rem; }
+
+  /* bento */
+  .bento { display:grid; gap:14px; grid-template-columns:repeat(4,1fr); }
+  .tile { background:var(--card); border:1px solid var(--line); border-radius:20px; padding:20px; transition:.25s; }
+  .tile:hover { transform:translateY(-3px); box-shadow:0 10px 28px var(--glow); }
+  .tile.big { grid-column:span 2; background:linear-gradient(135deg,var(--a),var(--b)); color:#fff; border:0; }
+  .tile.big p { color:rgba(255,255,255,.88); }
+  .tile .ic { font-size:1.9rem; }
+  .tile h3 { margin:6px 0 4px; font-size:1.05rem; }
+  .tile p { margin:0; color:var(--muted); font-size:.9rem; }
+  @media (max-width:760px) { .bento { grid-template-columns:1fr 1fr; } }
+  @media (max-width:440px) { .bento { grid-template-columns:1fr; } .tile.big { grid-column:auto; } }
+
+  /* filter */
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+  .chip { font:inherit; padding:6px 16px; border-radius:999px; cursor:pointer; color:var(--a);
+    background:transparent; border:2px solid var(--a); transition:.2s; }
+  .chip.on, .chip:hover { background:var(--a); color:#fff; }
+  .posts { display:grid; gap:14px; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); }
+  .post { display:block; background:var(--card); border:1px solid var(--line); border-radius:16px;
+    padding:16px 18px; transition:.25s; }
+  .post:hover { border-color:var(--a); transform:translateY(-3px); box-shadow:0 8px 22px var(--glow); }
+  .post[hidden] { display:none; }
+  .tag { font-size:.75rem; color:var(--b); font-weight:600; }
+  .post h3 { margin:2px 0 6px; font-size:1rem; line-height:1.5; }
+  .post small { color:var(--muted); }
+
+  .follow { text-align:center; }
+  footer { border-top:1px solid var(--line); padding:22px 0; text-align:center; color:var(--muted); font-size:.85rem; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <span class="pill">နည်းပညာ Hub</span>
+    <h1 class="grad">mym-pc</h1>
+    <p class="sub">ဖုန်း Firmware၊ Windows နဲ့ Tools အကြောင်း မြန်မာလို တစ်နေရာတည်းမှာ။</p>
+    <a class="cta fill" href="#posts">ပို့စ်များကြည့်မယ်</a>
+    <a class="cta" href="https://mym-pc.blogspot.com/" target="_blank" rel="noopener">Blog သို့</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2>ဘာတွေရှိလဲ</h2>
+    <div class="bento">
+      <div class="tile big"><div class="ic">📱</div><h3>ဖုန်း Firmware</h3><p>Redmi, Xiaomi ဖုန်းနဲ့ Pad တွေအတွက် Global Rom အကြောင်း အဆင့်ဆင့်</p></div>
+      <div class="tile"><div class="ic">🛠️</div><h3>Tools</h3><p>ဖုန်းပြုပြင်ရေး Tool များ</p></div>
+      <div class="tile"><div class="ic">🖥️</div><h3>Windows</h3><p>Font နဲ့ setting နည်းလမ်း</p></div>
+    </div>
+  </section>
+
+  <section id="posts">
+    <h2>ပို့စ်များ</h2>
+    <div class="chips" id="chips">
+      <button class="chip on" type="button" data-f="all">အားလုံး</button>
+      <button class="chip" type="button" data-f="firmware">Firmware</button>
+      <button class="chip" type="button" data-f="tools">Tools</button>
+      <button class="chip" type="button" data-f="windows">Windows</button>
+    </div>
+    <div class="posts" id="list">
+      <a class="post" data-c="firmware" href="https://mym-pc.blogspot.com/2026/01/redmi-note-13-pro-zircon-locked-global.html" target="_blank" rel="noopener"><span class="tag">Firmware</span><h3>Redmi Note 13 Pro+ ( zircon ) Locked Global</h3><small>Jan 28, 2026</small></a>
+      <a class="post" data-c="firmware" href="https://mym-pc.blogspot.com/2026/01/blog-post.html" target="_blank" rel="noopener"><span class="tag">Firmware</span><h3>Redmi Pad SE ( xun ) Locked Global</h3><small>Jan 25, 2026</small></a>
+      <a class="post" data-c="firmware" href="https://mym-pc.blogspot.com/2026/01/redmi-13c-5g-air-locked-global.html" target="_blank" rel="noopener"><span class="tag">Firmware</span><h3>Redmi 13C 5G ( Air ) Locked Global Rom</h3><small>Jan 21, 2026</small></a>
+      <a class="post" data-c="tools" href="https://mym-pc.blogspot.com/2026/01/ks-tool.html" target="_blank" rel="noopener"><span class="tag">Tools</span><h3>Ks Tool v4.3</h3><small>Jan 19, 2026</small></a>
+      <a class="post" data-c="tools" href="https://mym-pc.blogspot.com/2026/01/vg-tool-v51-latest-version-setup-free.html" target="_blank" rel="noopener"><span class="tag">Tools</span><h3>VG Tool V5.1 Latest Version Setup Free 2026</h3><small>Jan 20, 2026</small></a>
+      <a class="post" data-c="windows" href="https://mym-pc.blogspot.com/2020/08/windows.html" target="_blank" rel="noopener"><span class="tag">Windows</span><h3>Windows မှာ ဇော်ဂျီ နှင့် ယူနီကုဒ် နှစ်မျိုးလုံး ဖတ်လို့ရအောင် ချိန်းနည်း</h3><small>Aug 9, 2020</small></a>
+    </div>
+  </section>
+
+  <section class="follow">
+    <h2>Follow လုပ်ပါ</h2>
+    <a class="cta" href="https://www.facebook.com/profile.php?id=61583726992613" target="_blank" rel="noopener">Facebook</a>
+    <a class="cta" href="https://www.youtube.com/@mgchitthae-j6h" target="_blank" rel="noopener">YouTube</a>
+  </section>
+</main>
+
+<footer>© mym-pc · နည်းပညာ Hub</footer>
+
+<script>
+  var chips = document.querySelectorAll('.chip');
+  var posts = document.querySelectorAll('.post');
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var f = chip.getAttribute('data-f');
+      chips.forEach(function (c) { c.classList.toggle('on', c === chip); });
+      posts.forEach(function (p) {
+        p.hidden = !(f === 'all' || p.getAttribute('data-c') === f);
+      });
+    });
+  });
+</script>
+</body>
+</html>
